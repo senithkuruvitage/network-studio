@@ -1,0 +1,11 @@
+*.pcap
+*.pcapng
+*.exe
+/dist/
+state.json
+/network-studio
+__pycache__/
+/NetworkStudio
+recordings/
+latency_results.csv
+*.bundle

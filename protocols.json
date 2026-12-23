@@ -1,0 +1,86 @@
+[
+  {
+    "ID": "RDP",
+    "Name": "RDP",
+    "Kind": "BOTH",
+    "Number": 3389
+  },
+  {
+    "ID": "EIGRP",
+    "Name": "EIGRP",
+    "Kind": "IP",
+    "Number": 88
+  },
+  {
+    "ID": "OSPF",
+    "Name": "OSPF",
+    "Kind": "IP",
+    "Number": 89
+  },
+  {
+    "ID": "HTTPS",
+    "Name": "HTTPS",
+    "Kind": "TCP",
+    "Number": 443
+  },
+  {
+    "ID": "DNS",
+    "Name": "DNS",
+    "Kind": "BOTH",
+    "Number": 53
+  },
+  {
+    "ID": "HTTP",
+    "Name": "HTTP",
+    "Kind": "TCP",
+    "Number": 80
+  },
+  {
+    "ID": "SSH",
+    "Name": "SSH",
+    "Kind": "TCP",
+    "Number": 22
+  },
+  {
+    "ID": "ICMP",
+    "Name": "ICMP",
+    "Kind": "IP",
+    "Number": 1
+  },
+  {
+    "ID": "NTP",
+    "Name": "NTP",
+    "Kind": "UDP",
+    "Number": 123
+  },
+  {
+    "ID": "BGP",
+    "Name": "BGP",
+    "Kind": "TCP",
+    "Number": 179
+  },
+  {
+    "ID": "DHCP",
+    "Name": "DHCP",
+    "Kind": "UDP",
+    "Number": 67
+  },
+  {
+    "ID": "QUIC",
+    "Name": "QUIC",
+    "Kind": "UDP",
+    "Number": 443
+  },
+  {
+    "ID": "FTP",
+    "Name": "FTP",
+    "Kind": "TCP",
+    "Number": 21
+  },
+  {
+    "ID": "mDNS",
+    "Name": "mDNS",
+    "Kind": "UDP",
+    "Number": 5353
+  }
+]
