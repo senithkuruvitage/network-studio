@@ -1,0 +1,710 @@
+[
+  {
+    "ID": "Basics",
+    "title": "Your first packet",
+    "desc": "Follow a message from a laptop to another network.",
+    "idea": "A packet is a small unit of data with a destination address. Your laptop can send directly to a neighbor on its own network. For other destinations it usually sends the packet to a router called the default gateway.",
+    "terms": [
+      [
+        "IP address",
+        "An address used to deliver a packet to an interface."
+      ],
+      [
+        "Subnet",
+        "A group of addresses. Here /24 means the first three IPv4 numbers identify the network."
+      ],
+      [
+        "Router",
+        "A device that forwards packets between networks."
+      ]
+    ],
+    "devices": [
+      "Laptop · 192.0.2.8/24",
+      "Router · 192.0.2.1",
+      "Server · 198.51.100.9"
+    ],
+    "task": "The laptop cannot reach the server. Select the router on the laptop’s own network.",
+    "param": "Default gateway",
+    "choices": [
+      "198.51.100.9",
+      "192.0.2.1",
+      "192.0.2.8"
+    ],
+    "Correct": 1,
+    "why": [
+      "The remote server is outside the local subnet. The laptop needs a local first hop.",
+      "The router is reachable locally and has a route to the server.",
+      "That is the laptop itself. It cannot act as its own next hop here."
+    ],
+    "events": [
+      [
+        "0",
+        "Compare networks",
+        "192.0.2.0/24 ≠ 198.51.100.0/24",
+        "The laptop needs a gateway because the first three numbers differ."
+      ],
+      [
+        "01",
+        "Send to gateway",
+        "Next hop 192.0.2.1",
+        "The local frame goes to the router. The IP destination stays 198.51.100.9."
+      ],
+      [
+        "12",
+        "Forward packet",
+        "Destination 198.51.100.9",
+        "The router finds the outgoing network and forwards the packet."
+      ]
+    ],
+    "prompt": "Ask which address stays the same as the packet passes through the router. This example uses no address translation.",
+    "Questions": [
+      {
+        "text": "What joins these two networks?",
+        "options": [
+          "A web page",
+          "A router",
+          "A password"
+        ],
+        "Key": 1,
+        "note": "The router forwards packets between networks."
+      },
+      {
+        "text": "What is the final IP destination?",
+        "options": [
+          "198.51.100.9",
+          "192.0.2.8",
+          "192.0.2.1"
+        ],
+        "Key": 0,
+        "note": "The server is the destination. The router is the next hop."
+      }
+    ]
+  },
+  {
+    "ID": "DNS",
+    "title": "Find a server by name",
+    "desc": "Turn a website name into an IP address.",
+    "idea": "The Domain Name System lets people use names. A resolver checks for a saved answer, then looks up the answer if needed. This example starts with an empty cache and a resolver that knows the zone server.",
+    "terms": [
+      [
+        "Resolver",
+        "The service that looks up a name for a client."
+      ],
+      [
+        "Record",
+        "A typed answer. A means IPv4 and AAAA means IPv6."
+      ],
+      [
+        "TTL",
+        "How long a DNS answer may be cached, in seconds."
+      ]
+    ],
+    "devices": [
+      "Laptop",
+      "DNS resolver",
+      "Zone server"
+    ],
+    "task": "The intranet uses IPv4 only. Ask for the address of portal.example.",
+    "param": "Record type",
+    "choices": [
+      "MX",
+      "AAAA",
+      "A"
+    ],
+    "Correct": 2,
+    "why": [
+      "MX identifies mail servers. It does not request a web server address.",
+      "AAAA asks for IPv6. This name has no IPv6 record.",
+      "An A record returns the IPv4 address needed here."
+    ],
+    "events": [
+      [
+        "01",
+        "Ask the resolver",
+        "portal.example · A",
+        "The client sends a DNS question to its configured resolver."
+      ],
+      [
+        "12",
+        "Look up the name",
+        "Cache miss · A?",
+        "The resolver asks the authoritative server responsible for this name."
+      ],
+      [
+        "21",
+        "Receive the record",
+        "A 192.0.2.20 · TTL 300",
+        "The zone server returns the IPv4 address and a cache lifetime."
+      ],
+      [
+        "10",
+        "Reply to the laptop",
+        "192.0.2.20",
+        "The resolver caches the record and passes the answer to the laptop."
+      ]
+    ],
+    "prompt": "Ask what would happen on a second lookup after 30 seconds. The resolver can use its cached answer.",
+    "Questions": [
+      {
+        "text": "Which record holds IPv4?",
+        "options": [
+          "AAAA",
+          "MX",
+          "A"
+        ],
+        "Key": 2,
+        "note": "A holds an IPv4 address."
+      },
+      {
+        "text": "What does TTL 300 allow?",
+        "options": [
+          "Cache for up to 300 seconds",
+          "Open 300 connections",
+          "Change the name"
+        ],
+        "Key": 0,
+        "note": "The record can be reused while its cache lifetime remains."
+      }
+    ]
+  },
+  {
+    "ID": "HTTP",
+    "title": "Request a web page",
+    "desc": "Read a request and understand a server response.",
+    "idea": "Hypertext Transfer Protocol describes how a client asks for a resource and a server replies. Imagine asking reception for a particular document. The building can be correct even when the document name is wrong.",
+    "terms": [
+      [
+        "GET",
+        "Request a representation of a resource."
+      ],
+      [
+        "Path",
+        "The part that identifies the resource on this server."
+      ],
+      [
+        "Status code",
+        "A number describing the outcome. 200 means success and 404 means not found."
+      ]
+    ],
+    "devices": [
+      "Browser",
+      "Office router",
+      "Web server"
+    ],
+    "task": "The portal is online. Its published guide lives at /welcome. Fix the broken link.",
+    "param": "GET path",
+    "choices": [
+      "/welcome",
+      "/welcom",
+      "/old"
+    ],
+    "Correct": 0,
+    "why": [
+      "The server finds the requested resource and sends it back.",
+      "404 Not Found. Compare the final letter with the published path.",
+      "404 Not Found. This server has no page at /old."
+    ],
+    "events": [
+      [
+        "01",
+        "Request a page",
+        "GET /welcome HTTP/1.1",
+        "The browser sends a request on an established connection. This plain HTTP example has no encryption."
+      ],
+      [
+        "12",
+        "Deliver the request",
+        "Host: portal.example",
+        "The router forwards the data. The server uses the host and path to locate the page."
+      ],
+      [
+        "21",
+        "Read the status",
+        "HTTP/1.1 200 OK",
+        "The server returns success and the page content."
+      ],
+      [
+        "10",
+        "Display the page",
+        "Content-Type: text/html",
+        "The browser interprets the HTML and displays the guide."
+      ]
+    ],
+    "prompt": "Try the misspelled path first. Ask whether a 404 proves the server is offline.",
+    "Questions": [
+      {
+        "text": "What asks for the page?",
+        "options": [
+          "GET",
+          "404",
+          "TTL"
+        ],
+        "Key": 0,
+        "note": "GET is the request method."
+      },
+      {
+        "text": "What did 404 indicate here?",
+        "options": [
+          "Bad cable",
+          "Missing page",
+          "Successful download"
+        ],
+        "Key": 1,
+        "note": "A server responded, but the resource was not found."
+      }
+    ]
+  },
+  {
+    "ID": "HTTPS",
+    "title": "Verify a secure website",
+    "desc": "Inspect certificate names before sending a request.",
+    "idea": "HTTPS protects HTTP with TLS. The browser checks the server identity and establishes encrypted communication. Here the requested name is portal.example. All sample certificates have valid dates and a trusted issuer.",
+    "terms": [
+      [
+        "TLS",
+        "Transport Layer Security protects data in transit."
+      ],
+      [
+        "Certificate",
+        "A signed document linking a public key to an identity."
+      ],
+      [
+        "SAN",
+        "Subject Alternative Name lists the names covered by a certificate."
+      ]
+    ],
+    "devices": [
+      "Browser",
+      "Office router",
+      "TLS server"
+    ],
+    "task": "The site was given the wrong certificate. Choose the certificate covering portal.example.",
+    "param": "Certificate SAN",
+    "choices": [
+      "staff.example",
+      "portal.example",
+      "old.example"
+    ],
+    "Correct": 1,
+    "why": [
+      "A trusted issuer cannot make a different hostname match.",
+      "The name matches and the other checks in this example pass.",
+      "The old hostname is different. Correct the server configuration."
+    ],
+    "events": [
+      [
+        "02",
+        "Start TLS 1.3",
+        "ClientHello · portal.example",
+        "The browser offers cryptographic options and a key share through the router."
+      ],
+      [
+        "20",
+        "Verify identity",
+        "SAN portal.example",
+        "The server sends its handshake messages. The browser checks trust, dates, hostname and proof of key possession."
+      ],
+      [
+        "02",
+        "Finish the handshake",
+        "Finished · encrypted GET /welcome",
+        "The browser completes the handshake and sends protected HTTP data."
+      ],
+      [
+        "20",
+        "Receive the page",
+        "Encrypted application data",
+        "The browser decrypts the response. Ordinary intermediate routers cannot read the page content."
+      ]
+    ],
+    "prompt": "Compare this trace with HTTP. Labels describe what the endpoints see, including data hidden on the wire.",
+    "Questions": [
+      {
+        "text": "What protects HTTP here?",
+        "options": [
+          "DNS",
+          "TLS",
+          "BGP"
+        ],
+        "Key": 1,
+        "note": "TLS protects the HTTP exchange."
+      },
+      {
+        "text": "What should happen on a hostname mismatch?",
+        "options": [
+          "Ignore it",
+          "Disable verification",
+          "Stop and correct the certificate"
+        ],
+        "Key": 2,
+        "note": "The identity check must pass before continuing."
+      }
+    ]
+  },
+  {
+    "ID": "SSH",
+    "title": "Recognize a trusted host",
+    "desc": "Check a remote server identity before signing in.",
+    "idea": "Secure Shell provides an encrypted remote session. A host key identifies the server. A separate user key can prove who is signing in. This exercise uses short training labels in place of full key fingerprints.",
+    "terms": [
+      [
+        "Host key",
+        "The server key used to authenticate the host."
+      ],
+      [
+        "Fingerprint",
+        "A compact representation of a key to compare against a trusted record."
+      ],
+      [
+        "Authentication",
+        "Checking that someone or something is who it claims to be."
+      ]
+    ],
+    "devices": [
+      "Admin laptop",
+      "Office router",
+      "Lab server"
+    ],
+    "task": "The approved inventory lists host key LAB-42. Decide whether to continue when the server presents LAB-42.",
+    "param": "Verification",
+    "choices": [
+      "Trust any host",
+      "Compare with LAB-14",
+      "Match verified LAB-42"
+    ],
+    "Correct": 2,
+    "why": [
+      "Blind trust skips the identity check. Verify against the approved inventory.",
+      "The reference differs. Stop and check with the administrator.",
+      "The key matches the trusted record. User authentication can follow."
+    ],
+    "events": [
+      [
+        "02",
+        "Connect",
+        "SSH-2.0 · TCP 22",
+        "Client and server exchange protocol versions."
+      ],
+      [
+        "20",
+        "Check the host",
+        "Host fingerprint LAB-42",
+        "During key exchange the client verifies the host key against the approved record."
+      ],
+      [
+        "02",
+        "Authenticate user",
+        "Public key authentication",
+        "The client proves possession of the user key over the protected connection. The private key stays local."
+      ],
+      [
+        "20",
+        "Open a channel",
+        "Session ready",
+        "The server grants a session. This simulation opens no real shell."
+      ]
+    ],
+    "prompt": "Ask which check authenticates the server and which authenticates the person.",
+    "Questions": [
+      {
+        "text": "What identifies the server?",
+        "options": [
+          "Host key",
+          "Page path",
+          "Username"
+        ],
+        "Key": 0,
+        "note": "The verified host key identifies the server."
+      },
+      {
+        "text": "What if the key unexpectedly changes?",
+        "options": [
+          "Accept immediately",
+          "Verify through a trusted channel",
+          "Share the private key"
+        ],
+        "Key": 1,
+        "note": "Stop until the change has been independently verified."
+      }
+    ]
+  },
+  {
+    "ID": "OSPF",
+    "title": "Connect two office routers",
+    "desc": "Match areas and watch a neighbor relationship form.",
+    "idea": "Open Shortest Path First shares a map of links inside an organization. Each router uses this map to calculate paths with the lowest total cost. This example uses an OSPFv2 point-to-point link with matching timers and authentication.",
+    "terms": [
+      [
+        "Area",
+        "A group of links sharing the same topology information."
+      ],
+      [
+        "Hello",
+        "A message that discovers and maintains neighbors."
+      ],
+      [
+        "Adjacency",
+        "A relationship for synchronizing routing information."
+      ]
+    ],
+    "devices": [
+      "Branch R1",
+      "Core R2",
+      "Office LAN"
+    ],
+    "task": "R1 uses area 0 on the link to R2. Correct the area on the R2 end of that link.",
+    "param": "R2 link area",
+    "choices": [
+      "0.0.0.1",
+      "0.0.0.0",
+      "0.0.0.2"
+    ],
+    "Correct": 1,
+    "why": [
+      "Area 1 does not match area 0. The Hello is rejected.",
+      "Both ends use area 0. The routers can synchronize.",
+      "Area 2 belongs to a different area. The adjacency cannot form."
+    ],
+    "events": [
+      [
+        "01",
+        "Discover a neighbor",
+        "Hello · area 0.0.0.0",
+        "R1 announces its router ID and area to R2."
+      ],
+      [
+        "10",
+        "Confirm both directions",
+        "2-Way · neighbor R1",
+        "R2 includes R1 in its Hello. Both routers see each other."
+      ],
+      [
+        "01",
+        "Synchronize databases",
+        "ExStart → Exchange → Loading",
+        "The pair negotiates, compares summaries and requests missing link information as needed."
+      ],
+      [
+        "10",
+        "Reach Full",
+        "Full · LAN 198.51.100.0/24",
+        "The databases agree. R1 calculates a route via R2."
+      ],
+      [
+        "02",
+        "Forward to the office",
+        "Next hop R2 · cost 20",
+        "Two links cost 10 each. The total path cost is 20."
+      ]
+    ],
+    "prompt": "Ask why an area mismatch stops progress before the cost calculation. A router may have other interfaces in other areas.",
+    "Questions": [
+      {
+        "text": "Which message discovers neighbors?",
+        "options": [
+          "GET",
+          "Hello",
+          "OPEN"
+        ],
+        "Key": 1,
+        "note": "OSPF Hello messages discover neighbors."
+      },
+      {
+        "text": "Which path wins for the same intra-area prefix?",
+        "options": [
+          "Cost 40",
+          "Cost 60",
+          "Cost 20"
+        ],
+        "Key": 2,
+        "note": "The lowest total cost wins."
+      }
+    ]
+  },
+  {
+    "ID": "EIGRP",
+    "title": "Learn a branch route",
+    "desc": "Restore neighbor discovery inside a routing domain.",
+    "idea": "Enhanced Interior Gateway Routing Protocol lets routers exchange reachability information. The DUAL algorithm selects loop-free routes. Its classic default metric uses the lowest bandwidth and total delay along a path.",
+    "terms": [
+      [
+        "AS number",
+        "Here it identifies the EIGRP routing domain."
+      ],
+      [
+        "Update",
+        "A message carrying route information."
+      ],
+      [
+        "Successor",
+        "The selected next-hop router for a destination."
+      ]
+    ],
+    "devices": [
+      "Branch R1",
+      "Core R2",
+      "Payroll LAN"
+    ],
+    "task": "The two routers share a subnet and compatible settings. R2 runs EIGRP AS 100. Repair R1.",
+    "param": "R1 EIGRP AS",
+    "choices": [
+      "100",
+      "200",
+      "10"
+    ],
+    "Correct": 0,
+    "why": [
+      "The domain numbers match. R1 can learn routes from R2.",
+      "AS 200 is a different EIGRP domain.",
+      "AS 10 and AS 100 are different domains."
+    ],
+    "events": [
+      [
+        "10",
+        "Discover R2",
+        "Hello · AS 100",
+        "R1 receives a Hello from R2 and checks compatibility."
+      ],
+      [
+        "01",
+        "Become neighbors",
+        "Hello · AS 100",
+        "R1 also advertises the matching domain."
+      ],
+      [
+        "10",
+        "Learn the LAN",
+        "Update · 198.51.100.0/24",
+        "R2 advertises reachability information to its neighbor."
+      ],
+      [
+        "01",
+        "Confirm delivery",
+        "ACK · Update received",
+        "R1 acknowledges the reliable Update. DUAL evaluates the route."
+      ],
+      [
+        "02",
+        "Use the successor",
+        "Successor R2",
+        "R1 forwards traffic through R2 to the payroll LAN."
+      ]
+    ],
+    "prompt": "Compare with OSPF. Here the setting is the EIGRP domain number, not an OSPF area.",
+    "Questions": [
+      {
+        "text": "Which value must match here?",
+        "options": [
+          "Router ID",
+          "IP address",
+          "EIGRP AS"
+        ],
+        "Key": 2,
+        "note": "These neighbors must share the EIGRP domain."
+      },
+      {
+        "text": "What does a successor represent?",
+        "options": [
+          "Selected next hop",
+          "A DNS answer",
+          "A certificate"
+        ],
+        "Key": 0,
+        "note": "The successor is the selected next hop."
+      }
+    ]
+  },
+  {
+    "ID": "BGP",
+    "title": "Exchange routes across networks",
+    "desc": "Set the expected peer number for an external session.",
+    "idea": "Border Gateway Protocol exchanges routes between networks under separate administration. Each network has an autonomous system number. Unlike an internal shortest-path calculation, BGP can select routes according to policy.",
+    "terms": [
+      [
+        "Peer",
+        "A router exchanging BGP messages with another router."
+      ],
+      [
+        "Prefix",
+        "A network address and length describing destinations."
+      ],
+      [
+        "AS_PATH",
+        "The list of autonomous systems carried with a route, used in loop detection."
+      ]
+    ],
+    "devices": [
+      "Office AS 64512",
+      "Provider AS 64513",
+      "Provider LAN"
+    ],
+    "task": "The office router expects the wrong provider. Set its remote AS for this external BGP session.",
+    "param": "Office remote AS",
+    "choices": [
+      "64512",
+      "64514",
+      "64513"
+    ],
+    "Correct": 2,
+    "why": [
+      "64512 is the local AS. The provider presents a different AS in OPEN.",
+      "The expected number differs from the provider’s OPEN. The session fails.",
+      "The expected number matches the provider. Both sides accept the exchange."
+    ],
+    "events": [
+      [
+        "01",
+        "Connect peers",
+        "TCP destination port 179",
+        "The office router initiates the simulated TCP connection."
+      ],
+      [
+        "10",
+        "Check peer identity",
+        "OPEN · My AS 64513",
+        "Both routers exchange OPEN messages and check the expected peer AS."
+      ],
+      [
+        "01",
+        "Confirm the session",
+        "KEEPALIVE · Established",
+        "Each side receives a KEEPALIVE after accepting OPEN."
+      ],
+      [
+        "10",
+        "Announce the LAN",
+        "UPDATE · 203.0.113.0/24 · AS_PATH 64513",
+        "The provider advertises a prefix. Office policy permits it and the next hop is reachable."
+      ],
+      [
+        "02",
+        "Forward traffic",
+        "Next hop provider",
+        "The selected route directs packets toward the provider LAN."
+      ]
+    ],
+    "prompt": "Compare the different AS numbers here with the matching domain numbers in the EIGRP exercise.",
+    "Questions": [
+      {
+        "text": "Which message advertises routes?",
+        "options": [
+          "UPDATE",
+          "Hello",
+          "GET"
+        ],
+        "Key": 0,
+        "note": "An UPDATE carries routing information."
+      },
+      {
+        "text": "Which number is the office remote AS?",
+        "options": [
+          "64512",
+          "64513",
+          "64514"
+        ],
+        "Key": 1,
+        "note": "The remote AS is the provider’s number."
+      }
+    ]
+  }
+]
