@@ -1,0 +1,82 @@
+body aside .brand span {
+  font-size: 18px;
+  letter-spacing: -0.65px;
+}
+@media (max-width: 1150px) {
+  body aside .brand span {
+    font-size: 16px;
+  }
+}
+.teaching,
+.researchPlot {
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.teaching small,
+.researchPanel small {
+  color: var(--teal);
+}
+.teaching h3 {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.teaching p {
+  margin: 0;
+}
+.body .packetGrid td.lessonInfo {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.decoder .follow pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--canvas);
+  padding: 10px;
+  border-radius: 9px;
+}
+.lessonScreen aside,
+.lessonScreen .body > header {
+  display: none;
+}
+body.lessonScreen .body {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  padding: 20px;
+}
+.lessonScreen .packetGrid td,
+.lessonScreen .decoder {
+  font-size: 16px;
+}
+.lessonScreen .inspect article {
+  height: 76vh;
+}
+.researchPanel progress {
+  width: 100%;
+  accent-color: var(--teal);
+}
+.researchPanel .readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.readings div {
+  border-left: 3px solid var(--teal);
+  padding: 8px 12px;
+}
+.readings b {
+  display: block;
+  font-size: 20px;
+  margin-top: 5px;
+}
+.researchPlot svg {
+  width: 100%;
+  height: 135px;
+  display: block;
+}
+.researchPanel table {
+  font-variant-numeric: tabular-nums;
+}

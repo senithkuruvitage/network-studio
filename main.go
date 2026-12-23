@@ -67,6 +67,7 @@ type Session struct {
 
 var db State
 var file, host, secret string
+var uiConnected atomic.Bool
 
 type attempt struct {
 	failures int
@@ -125,6 +126,7 @@ func api(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Denied", 403)
 		return
 	}
+	uiConnected.Store(true)
 	pulse.Store(time.Now().Unix())
 	var q Request
 	if json.NewDecoder(http.MaxBytesReader(w, r.Body, 262144)).Decode(&q) != nil {
@@ -563,8 +565,13 @@ func start() error {
 	}
 	// Stable local lock prevents simultaneous writers.
 	lock, e := net.Listen("tcp4", "127.0.0.1:47839")
+	// An earlier window can take five seconds to finish its closing heartbeat.
+	for attempt := 0; runtime.GOOS == "linux" && e != nil && attempt < 11; attempt++ {
+		time.Sleep(500 * time.Millisecond)
+		lock, e = net.Listen("tcp4", "127.0.0.1:47839")
+	}
 	if e != nil {
-		return errors.New("Network Studio is already open or port 47839 is busy. If you closed the window, retry in a few seconds. Use Exit app to quit immediately.")
+		return errors.New("Local port 47839 is busy. Close earlier versions with Exit app. If a window failed to open, wait 3 minutes and try again.")
 	}
 	defer lock.Close()
 	if migrateAccounts() {
@@ -609,18 +616,46 @@ func start() error {
 			}
 			exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", url).Start()
 		} else {
-			for _, b := range []string{"google-chrome", "chromium", "chromium-browser", "xdg-open"} {
-				arg := "--app=" + url
-				if b == "xdg-open" {
-					arg = url
+			go func() {
+				if !openDesktop(url, &uiConnected) && !uiConnected.Load() {
+					showError("No browser connected to Network Studio. Check that Firefox, Chrome or Chromium opens normally, then try again. For the default browser, run network-studio --browser.")
+					if !uiConnected.Load() {
+						srv.Close()
+					}
 				}
-				if exec.Command(b, arg).Start() == nil {
-					break
-				}
-			}
+			}()
 		}
 	}
 	return srv.Serve(lock)
+}
+func openDesktop(url string, ready *atomic.Bool) bool {
+	commands := [][]string{{"xdg-open", url}, {"gio", "open", url}, {"firefox", "--new-window", url}}
+	if len(os.Args) < 2 || os.Args[1] != "--browser" {
+		for _, name := range []string{"chromium-browser", "chromium", "google-chrome-stable", "google-chrome"} {
+			commands = append([][]string{{name, "--app=" + url}}, commands...)
+		}
+	}
+	for _, args := range commands {
+		if ready.Load() {
+			return true
+		}
+		cmd := exec.Command(args[0], args[1:]...)
+		if cmd.Start() != nil {
+			continue
+		}
+		done := make(chan error, 1)
+		go func() { done <- cmd.Wait() }()
+		for i := 0; i < 120 && !ready.Load(); i++ {
+			select {
+			case err := <-done:
+				if err != nil {
+					i = 120
+				}
+			case <-time.After(100 * time.Millisecond):
+			}
+		}
+	}
+	return ready.Load()
 }
 func main() {
 	defer cleanup()

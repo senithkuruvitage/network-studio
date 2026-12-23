@@ -1,0 +1,140 @@
+aside .brand span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (min-width: 921px) and (max-width: 1150px) {
+  body aside .brand {
+    margin-inline: 5px;
+    gap: 8px;
+    font-size: 20px;
+  }
+}
+.practiceLab .labGrid {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 16px;
+}
+.practiceLab .labMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-self: start;
+}
+.labMenu button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  border: 0;
+}
+.labMenu button span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.labMenu small {
+  margin: 14px 8px 7px;
+}
+.labMenu button b {
+  margin-left: auto;
+  color: var(--teal);
+}
+.labMenu button.labActive,
+body.dark .labMenu button.labActive {
+  background: var(--wash);
+  color: var(--teal);
+  box-shadow: inset 3px 0 var(--teal);
+}
+.practiceLab .experiment {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 40px);
+}
+.practiceLab h2 {
+  margin: 8px 0;
+}
+.labReadout,
+.labHint,
+.labRoute {
+  border-radius: 13px;
+  padding: 20px;
+  background: var(--wash);
+  margin: 20px 0;
+}
+.labReadout strong {
+  font-size: 24px;
+}
+.labReadout h3,
+.labReadout .row {
+  margin: 10px 0;
+}
+.labHint {
+  background: transparent;
+  border-left: 3px solid var(--teal);
+  border-radius: 0;
+  padding: 4px 16px;
+}
+.labHint p {
+  margin: 5px 0;
+}
+.labRoute {
+  background: linear-gradient(110deg, #0c223b, #124459);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: white;
+}
+.labRoute div {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.practiceLab .labRoute code,
+.labRoute svg {
+  color: #82ffe1;
+}
+.labRoute svg {
+  width: 32px;
+  height: 32px;
+}
+.practiceLab code {
+  color: var(--link);
+  font-size: 14px;
+}
+.practiceLab progress,
+.practiceLab input {
+  accent-color: var(--teal);
+  width: 100%;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+.samples span {
+  text-align: center;
+  padding: 9px 0;
+  background: #086457;
+  color: white;
+  border-radius: 6px;
+}
+.samples .miss {
+  background: #b64042;
+  text-decoration: line-through;
+}
+@media (max-width: 1120px) {
+  .practiceLab .labGrid {
+    grid-template-columns: 1fr;
+  }
+  .practiceLab .labMenu {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .labMenu small {
+    display: none;
+  }
+  .practiceLab .labMenu button {
+    padding: 8px;
+    gap: 6px;
+  }
+}
