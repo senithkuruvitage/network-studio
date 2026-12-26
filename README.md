@@ -1,130 +1,138 @@
-<p align="center"><img src="web/mark.png" width="80" alt="Network Studio"></p>
+<p align="center">
+  <img src="web/mark.png" width="76" alt="Network Studio logo">
+</p>
 <h1 align="center">Network Studio</h1>
-<p align="center">Teach a protocol, inspect its packets and turn the evidence into a report.</p>
-<p align="center"><a href="https://github.com/senithkuruvitage/network-studio/releases/tag/v1.4.0-wsl.1"><strong>Windows 11 pilot</strong></a> · <a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip"><strong>Download Classroom</strong></a> · <a href="INSTALL.md">Desktop setup</a> · <a href="SECURITY.md">Privacy</a></p>
+<p align="center"><strong>Packet analysis and hands-on network training</strong></p>
+<p align="center">Follow a request from the traffic chart to the bytes on the wire.<br>Use the same trace to teach a lesson or prepare a report.</p>
+<p align="center">
+  <a href="https://github.com/senithkuruvitage/network-studio/releases/download/v1.4.0-wsl.1/Network-Studio-Win11-WSL-Pilot.zip"><strong>Windows 11 · WSL pilot ↓</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip"><strong>Offline Classroom ↓</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/senithkuruvitage/network-studio/releases/tag/v1.4.0-wsl.1">Release notes</a> &nbsp; · &nbsp;
+  <a href="INSTALL.md">Desktop setup</a>
+</p>
 
-## Choose your download
+<h2>Inside Network Studio</h2>
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Dashboard</strong><br><br>
+      <a href="docs/screenshots/dashboard.webp"><img src="docs/screenshots/dashboard.webp" width="100%" alt="Traffic volume and DNS and ICMP shares in a 34-frame loopback capture"></a>
+      <br><sub>Spot traffic peaks and compare protocol shares.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Packets</strong><br><br>
+      <a href="docs/screenshots/packets.webp"><img src="docs/screenshots/packets.webp" width="100%" alt="DNS query selected in the packet table with a hex and ASCII payload"></a>
+      <br><sub>Read a DNS query alongside its raw bytes.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Traffic Map</strong><br><br>
+      <a href="docs/screenshots/traffic-map.webp"><img src="docs/screenshots/traffic-map.webp" width="100%" alt="Three observed paths between local loopback addresses"></a>
+      <br><sub>Follow traffic between observed endpoints.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Training Studio</strong><br><br>
+      <a href="docs/screenshots/training-studio.webp"><img src="docs/screenshots/training-studio.webp" width="100%" alt="Instructor view of eight labs from networking basics to BGP"></a>
+      <br><sub>Teach eight labs with sixteen knowledge checks.</sub>
+    </td>
+  </tr>
+</table>
+<p align="center"><sub>Linux desktop screenshots · Select any image to view it at full size.</sub></p>
 
-| I want to… | Get started | Requirements |
-|---|---|---|
-| Try the full workspace on Windows 11 | **[Download the WSL pilot ZIP](https://github.com/senithkuruvitage/network-studio/releases/download/v1.4.0-wsl.1/Network-Studio-Win11-WSL-Pilot.zip)** | x64, approved Ubuntu on WSL 2, Edge. Windows capture needs Wireshark and Npcap. |
-| Run a lesson without installing software | **[Download Classroom ZIP](https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip)** | Modern browser. Eight guided labs, sample packets and a simulated CLI. No live capture. |
-| Develop the desktop app on Linux or Windows | [Build from source](#desktop) | Go 1.25+, Node.js for tests, dumpcap for authorized live capture |
+<h2>Choose an edition</h2>
+<table>
+  <thead><tr><th align="left">Edition</th><th align="left">Best for</th><th align="left">What you need</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip"><strong>Offline Classroom</strong></a></td><td>Teaching with sample packets, a virtual network and a simulated CLI</td><td>A modern browser. No account or driver required. Live capture is unavailable.</td></tr>
+    <tr><td><a href="https://github.com/senithkuruvitage/network-studio/releases/download/v1.4.0-wsl.1/Network-Studio-Win11-WSL-Pilot.zip"><strong>Windows 11 WSL pilot</strong></a></td><td>Testing the full workspace with local accounts, reports and authorized capture</td><td>Windows x64, Ubuntu on WSL 2 and Edge. Windows capture requires Wireshark and Npcap.</td></tr>
+    <tr><td><a href="INSTALL.md"><strong>Desktop preview</strong></a></td><td>Inspecting PCAP files, running local exercises and reviewing learner progress</td><td>A local Go service and browser. Live capture requires permission to use dumpcap.</td></tr>
+  </tbody>
+</table>
+<p><strong>Release status</strong> · <a href="https://github.com/senithkuruvitage/network-studio/releases/tag/v1.4.0-wsl.1">v1.4.0-wsl.1</a> is a supervised pilot. Windows adapter capture and Edge integration still need testing on the target laptop. The pilot includes a Linux executable and no signed Windows installer. Keep device protections enabled.</p>
 
-![Classroom with eight labs and a simulated network](release/classroom.png)
-
-## Windows 11 · WSL pilot
-
-**Pre-release for supervised testing.** The Linux service runs inside Ubuntu and opens a local workspace in Edge. Windows adapter capture and the Edge experience still need verification on the target laptop. This distribution has no signed Windows installer. Keep device protections enabled and obtain IT approval before setup.
-
-1. In PowerShell run `wsl --list --verbose` and confirm Ubuntu uses version 2. See [Microsoft's WSL guide](https://learn.microsoft.com/windows/wsl/install) for setup. For Windows capture, install [Wireshark](https://www.wireshark.org/download.html) with Npcap in its default location. Check access with `& "C:\Program Files\Wireshark\dumpcap.exe" -D`.
-2. Extract the pilot ZIP. Read **START-HERE.txt**. In Ubuntu, open the extracted folder containing `start.sh`. Replace YOURNAME with the Windows profile folder and adjust for any extra extraction directory.
-
-```bash
-cd "/mnt/c/Users/YOURNAME/Downloads/NetworkStudio-WSL"
-bash start.sh windows
-```
-
-3. Paste the entire printed local URL into Edge within three minutes. Keep the terminal open and the URL private. Create a local administrator before projecting the screen. Accounts and saved results stay in the Ubuntu profile.
-4. Test **Capture → Refresh interfaces → Npcap Loopback → Ping only → Start capture**. Run `ping 127.0.0.1` in **Tools → CLI**. Stop and filter with `proto=icmp`. Look for three request/reply pairs. Confirm the CLI and Dashboard still open after Stop.
-5. Use **Exit app** before switching modes. If Windows capture fails, record an approved trace with Wireshark, save it as classic PCAP and use **Import PCAP** in offline mode.
-
-| Ubuntu command | Where packets come from |
-|---|---|
-| `bash start.sh windows` | Windows adapters through dumpcap.exe. Each segment is capped at five minutes or 5,000 frames. |
-| `bash start.sh lab` | Ubuntu interfaces. Check Linux `dumpcap -D`, select `lo`, authorized interface traffic and 1,536 bytes per frame. Compare `test http` and `test https`. |
-| `bash start.sh offline` | Skips the capture preflight so you can use sample traces, training, reports and local accounts. |
-
-Use only interfaces you have permission to monitor. Keep real traces, account files and local URLs out of public issues. [Pilot release and checksums](https://github.com/senithkuruvitage/network-studio/releases/tag/v1.4.0-wsl.1) · [Windows signing guide](release/README.md#windows-release-owner)
-
-## Offline Classroom
-
-Extract the Classroom ZIP and open **Network-Studio-Classroom.html** in Edge, Chrome or Firefox. Progress lasts until reload. Print a practice record before closing the tab. [Instructor walkthrough](release/README.md) · [Classroom checksum](release/SHA256SUMS.txt)
-
-## Teach a five-minute lesson
-
-1. Open **Sample packets → HTTP & TLS**. Select HTTP and compare the request for `/welcome` with the response. Switch to TLS and ask which fields are still readable.
-2. Choose **Protocol demo → DHCP**. Follow frames 15–18 through Discover, Offer, Request and ACK.
-3. Return to **Training Studio → Virtual network**. Place the PC, switch, router and server in order. Connect the three cables and try the simulated commands below. Ask the learner why the second ping succeeds.
-
-```text
-ping 198.51.100.9
+<h2>Teach a five-minute lesson</h2>
+<p>Extract the <a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip">Classroom ZIP</a> and open <code>Network-Studio-Classroom.html</code> in Edge, Chrome or Firefox. Start with a question learners can answer from a packet.</p>
+<ol>
+  <li><strong>What did the browser request?</strong> Open <strong>Sample packets → HTTP &amp; TLS</strong>. Find <code>GET /welcome</code> in the HTTP request and <code>200 OK</code> in the response. Switch to TLS and ask which details remain visible.</li>
+  <li><strong>How does a client get an IP address?</strong> Open <strong>Protocol demo → DHCP</strong>. Follow frames 15–18 through Discover, Offer, Request and ACK.</li>
+  <li><strong>Why does the first ping fail?</strong> In <strong>Training Studio → Virtual network</strong>, connect the PC, switch, router and server in order. Run these commands in the simulated CLI.</li>
+</ol>
+<pre><code>ping 198.51.100.9
 show ip
 gateway 192.0.2.1
-ping 198.51.100.9
-```
+ping 198.51.100.9</code></pre>
+<p>The gateway gives the PC a route to the remote network. Ask the learner to explain the change before repeating the exercise.</p>
+<p>The lab library covers networking basics, DNS, HTTP, HTTPS, SSH, OSPF, EIGRP and BGP. Classroom progress resets on reload. Print a practice record from <strong>My progress</strong> before closing the tab. <a href="release/README.md">Instructor guide</a> · <a href="release/SHA256SUMS.txt">Classroom checksum</a></p>
 
-The eight labs cover networking basics, DNS, HTTP, HTTPS, SSH, OSPF, EIGRP and BGP. Complete both checks in each lab and use **My progress** to print a practice record before closing the tab. The exercises are self-assessed.
+<h2>Run the Windows 11 pilot</h2>
+<details>
+<summary><strong>Setup, launch commands and first capture</strong></summary>
+<p>Get IT approval for WSL and packet capture. In PowerShell, confirm Ubuntu uses WSL 2 and check that Windows dumpcap can list adapters.</p>
+<pre><code>wsl --list --verbose
+&amp; "C:&#92;Program Files&#92;Wireshark&#92;dumpcap.exe" -D</code></pre>
+<p><a href="https://learn.microsoft.com/windows/wsl/install">Install WSL</a> · <a href="https://www.wireshark.org/download.html">Get Wireshark</a> · <a href="https://github.com/senithkuruvitage/network-studio/releases/download/v1.4.0-wsl.1/SHA256SUMS.txt">Verify checksums</a></p>
+<p>Extract the pilot ZIP and read <code>START-HERE.txt</code>. In Ubuntu, replace <code>YOURNAME</code> with the Windows profile folder and adjust the path until it contains <code>start.sh</code>.</p>
+<pre><code>cd "/mnt/c/Users/YOURNAME/Downloads/NetworkStudio-WSL"
+bash start.sh windows</code></pre>
+<p>Paste the entire printed URL into Edge within three minutes. Keep the terminal open and the URL private. Create a local administrator before sharing the screen. Accounts and results stay in the Ubuntu profile.</p>
+<ol>
+  <li>Choose <strong>Capture → Refresh interfaces → Npcap Loopback → Ping only → Start capture</strong>.</li>
+  <li>Run <code>ping 127.0.0.1</code> in <strong>Tools → CLI</strong>. Stop the capture and filter with <code>proto=icmp</code>.</li>
+  <li>Look for three request/reply pairs. Confirm that CLI and Dashboard open after Stop.</li>
+</ol>
+<p>Choose <strong>Exit app</strong> before changing modes.</p>
+<ul>
+  <li><code>bash start.sh windows</code> uses Windows adapters. Each segment ends after five minutes or 5,000 frames, whichever comes first.</li>
+  <li><code>bash start.sh lab</code> uses Ubuntu interfaces. Check <code>dumpcap -D</code>, select <code>lo</code>, choose authorized interface traffic and 1,536 bytes per frame. Compare <code>test http</code> and <code>test https</code>.</li>
+  <li><code>bash start.sh offline</code> skips the adapter check. If live capture fails, import an approved classic PCAP saved from Wireshark.</li>
+</ul>
+</details>
 
-## Desktop investigation
+<h2>Inspect a sample capture</h2>
+<p>Save any unsaved trace, then use <strong>Import PCAP</strong> to open <a href="tests/Web-Lab.pcap">Web-Lab.pcap</a> in the full workspace. Select <strong>Packets → Beginner</strong>.</p>
+<table>
+  <tr><th align="left">Filter</th><th align="left">Frames</th><th align="left">Evidence</th></tr>
+  <tr><td><code>proto=http</code></td><td>1–2</td><td>Compare the request path with the response status and body in the ASCII viewer.</td></tr>
+  <tr><td><code>proto=tls</code></td><td>3–4</td><td>Compare ClientHello and ServerHello. Network Studio does not decrypt TLS.</td></tr>
+</table>
+<p>For a TCP handshake, switch to <strong>Analysis → Protocol demo</strong> and inspect frames 4–6. The web sample starts after connection setup.</p>
 
-1. [Launch the app](INSTALL.md) and create a local administrator. Use a fictional account for projection.
-2. Select **Import PCAP** and choose [Web-Lab.pcap](tests/Web-Lab.pcap). Save any current trace before replacing it.
-3. In **Packets → Beginner**, filter with `proto=http`. Open frame 1 and find `GET /welcome` in the ASCII payload. Frame 2 contains the response status and body.
-4. Change the filter to `proto=tls`. Compare ClientHello in frame 3 with ServerHello in frame 4. Ask which fields remain visible and why the HTTP path is absent.
+<h2>Workspace tools</h2>
+<ul>
+  <li><strong>Dashboard and Traffic Map</strong> show traffic volume, protocol shares and observed paths. Paths represent communication between addresses, not physical cabling.</li>
+  <li><strong>Packets</strong> lets you compare frames, expand protocol headers and follow up to 64 KiB per TCP direction. Check for gaps before interpreting a stream.</li>
+  <li><strong>Analysis</strong> connects DNS timing and TCP handshake estimates to individual packets. <strong>Research</strong> replays 1,000 samples for CSV export. See <a href="VALIDATION.md">measurement limits</a>.</li>
+  <li><strong>Training Studio</strong> lets instructors assign labs and review results on the same machine.</li>
+  <li><strong>Reports</strong> includes executive and technical layouts. Review the exported PDF before sharing, even with Private PDF enabled.</li>
+</ul>
 
-The sample omits TCP connection setup. For the three-way handshake use **Analysis → Protocol demo**, frames 4–6. Port matches are clues, not proof of an application.
+<h2>Data and privacy</h2>
+<p>The Go service listens on <code>127.0.0.1:47839</code>. The browser reads built-in examples, imported files or frames supplied by the local service through dumpcap. Standard desktop capture stops after 5,000 frames or 30 minutes per uninterrupted segment. The Windows pilot has a shorter five-minute limit.</p>
+<p>Capture only authorized traffic. Keep real traces, account files and launch URLs out of public issues. <a href="SECURITY.md">Privacy guidance</a> · <a href="REFERENCE.md">Technical reference</a></p>
 
-## Desktop tools
-
-| Goal | Open | What to try |
-|---|---|---|
-| Explain a protocol | Training Studio | Teach networking basics, DNS, HTTP, HTTPS, SSH, OSPF, EIGRP and BGP. Assign a lab and review progress on the same computer. |
-| Inspect traffic | Packets | Expand headers, compare frames and follow captured TCP bytes in each direction. Check gap markers before drawing conclusions. |
-| Explore endpoints | Traffic Map | Select a path to inspect observed addresses and protocols. A path describes traffic, not physical cabling. |
-| Investigate delays | Analysis | Review DNS timing, TCP handshake estimates and threshold findings. Check the evidence in individual frames. |
-| Demonstrate live traffic | Capture → Practical tests | With permission, capture loopback and compare local HTTP with HTTPS. Stop before switching traces. |
-| Share results | Report | Select an executive summary or a technical report. Review the exported file in Private PDF mode before sharing. |
-| Measure processing | Analysis → Research | Replay 1,000 samples and export CSV. See [measurement limits](VALIDATION.md). |
-
-## How data moves
-
-```mermaid
-flowchart TD
-  demo[Built-in examples] --> reader[Browser packet reader]
-  file[Imported trace] --> reader
-  adapter[Authorized interface] --> dump[dumpcap]
-  dump --> service[Local Go service]
-  service --> reader
-  service --> state[Local accounts and saved captures]
-  reader --> view[Inspector and traffic map]
-  reader --> summary[Analysis and reports]
-```
-
-The Go service listens on loopback at `127.0.0.1:47839`. Training accounts and results belong to the local OS profile. Standard desktop capture stops at 5,000 frames or 30 minutes per uninterrupted segment. The stream viewer covers up to 64 KiB per direction. Network Studio does not decrypt TLS. See [implementation notes](REFERENCE.md) for decoding, retention and export limits.
-
-## Develop
-
-### Classroom
-
-Run `python3 release/build-classroom.py` from the project root to regenerate the standalone HTML, ZIP and checksum. Run `python3 release/check.py` with Python Playwright and Chromium installed to exercise all eight labs offline. See the [release guide](release/README.md) for details.
-
-### Desktop
-
-With Go 1.25 or later and Node.js installed, run these commands from the repository root.
-
-```sh
-go test ./...
+<h2>Development</h2>
+<details>
+<summary><strong>Build the desktop app and run checks</strong></summary>
+<p>Use Go 1.25 or later and Node.js. Run from the repository root.</p>
+<pre><code>go test ./...
 go vet ./...
 node tests/trace.cjs
 node tests/decode.cjs
 node tests/health.cjs
 node tests/web.cjs
 node tests/education.cjs
-go run .
-```
+go run .</code></pre>
+<p>For the pilot-specific Linux source and WSL launch scripts, download <a href="https://github.com/senithkuruvitage/network-studio/releases/download/v1.4.0-wsl.1/Network-Studio-WSL-Source.zip">Network-Studio-WSL-Source.zip</a>. GitHub’s automatic source archives contain the tagged repository snapshot.</p>
+</details>
+<details>
+<summary><strong>Rebuild and test Offline Classroom</strong></summary>
+<p>Install Python, Playwright and Chromium. Run these commands from the repository root.</p>
+<pre><code>python3 release/build-classroom.py
+python3 release/check.py</code></pre>
+<p>The builder generates the standalone HTML, ZIP and checksum. The browser check exercises all eight labs offline.</p>
+</details>
 
-| Path | Responsibility |
-|---|---|
-| `main.go`, `recordings.go` | Desktop startup, local API, captures and saved sessions |
-| `training.go`, `practical.go` | Classroom state and local exercises |
-| `web/` | Embedded UI, packet decoding, reports and lesson content |
-| `tests/`, `*_test.go` | Example traces, decoder tests and desktop walkthroughs |
-| `scripts/` | Platform launchers and sample generators |
-
-[Desktop checks](.github/workflows/ci.yml) · [Release notes](CHANGELOG.md) · [Platform builds](REFERENCE.md#development)
-
-## Project credits
-
-Network Studio builds on the original Network Traffic Visualizer teaching project. Senith Kuruvitage contributed to the desktop interface and integration. The optional capture and inspection workflow uses Wireshark tools. See the [protocol references](REFERENCE.md#reference-material) for further study.
-
+<h2>Project credits</h2>
+<p>Network Studio builds on the original Network Traffic Visualizer teaching project. <a href="https://github.com/senithkuruvitage">Senith Kuruvitage</a> contributed to the desktop interface and integration. The optional capture workflow uses Wireshark tools.</p>
+<p align="center"><a href=".github/workflows/ci.yml">Desktop checks</a> &nbsp; · &nbsp; <a href="CHANGELOG.md">Changelog</a> &nbsp; · &nbsp; <a href="REFERENCE.md#reference-material">Protocol references</a></p>
