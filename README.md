@@ -1,24 +1,45 @@
-<p align="center"><img src="web/mark.png" width="82" alt="Network Studio logo"></p>
+<p align="center"><img src="web/mark.png" width="80" alt="Network Studio"></p>
 <h1 align="center">Network Studio</h1>
-<p align="center">Learn network protocols through packet traces, guided labs and a simulated branch office.</p>
-<p align="center"><a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip"><strong>Download Classroom ZIP</strong></a> · <a href="release/README.md">Instructor walkthrough</a> · <a href="INSTALL.md">Desktop setup</a> · <a href="SECURITY.md">Privacy</a></p>
+<p align="center">Teach a protocol, inspect its packets and turn the evidence into a report.</p>
+<p align="center"><a href="https://github.com/senithkuruvitage/network-studio/releases/tag/v1.4.0-wsl.1"><strong>Windows 11 pilot</strong></a> · <a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip"><strong>Download Classroom</strong></a> · <a href="INSTALL.md">Desktop setup</a> · <a href="SECURITY.md">Privacy</a></p>
 
-## Start here
+## Choose your download
 
-**For a class or a quick demo**, [download the offline Classroom ZIP](https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip) (about 215 KB). On Windows choose **Extract All**, then open **Network-Studio-Classroom.html** in Edge, Chrome or Firefox. On Linux extract the ZIP and open the same file. No installer, terminal, account or packet driver is required.
-
-If the download opens a GitHub page, choose **Download raw file** on the [ZIP file page](release/Network-Studio-Classroom.zip). The green **Code** menu downloads the whole developer project. [SHA-256 checksum](release/SHA256SUMS.txt)
-
-![Classroom overview showing eight labs, the virtual network and sample packet controls](release/classroom.png)
-
-| | Classroom | Desktop 1.3.0 Preview |
+| I want to… | Get started | Requirements |
 |---|---|---|
-| Best for | First lessons and presentations | Local analysis and instructor-led practice |
-| Data | Included synthetic traces and simulated CLI | Examples, imported PCAPs and authorized live capture |
-| Progress | This tab until reload, printable practice record | Local users, assignments and saved results |
-| Requirements | Modern browser, optional internet for reading links | Windows or Linux x64, browser and local Go service. Live capture also needs dumpcap. |
+| Try the full workspace on Windows 11 | **[Download the WSL pilot ZIP](https://github.com/senithkuruvitage/network-studio/releases/download/v1.4.0-wsl.1/Network-Studio-Win11-WSL-Pilot.zip)** | x64, approved Ubuntu on WSL 2, Edge. Windows capture needs Wireshark and Npcap. |
+| Run a lesson without installing software | **[Download Classroom ZIP](https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip)** | Modern browser. Eight guided labs, sample packets and a simulated CLI. No live capture. |
+| Develop the desktop app on Linux or Windows | [Build from source](#desktop) | Go 1.25+, Node.js for tests, dumpcap for authorized live capture |
 
-**Windows users** — The earlier desktop preview is unsigned. If Smart App Control blocks it, leave protection enabled and use Classroom for the lesson. The [Windows release kit](release/README.md#windows-release-owner) contains build and verification scripts. A trusted publisher certificate and Windows acceptance testing are still required before distribution.
+![Classroom with eight labs and a simulated network](release/classroom.png)
+
+## Windows 11 · WSL pilot
+
+**Pre-release for supervised testing.** The Linux service runs inside Ubuntu and opens a local workspace in Edge. Windows adapter capture and the Edge experience still need verification on the target laptop. This distribution has no signed Windows installer. Keep device protections enabled and obtain IT approval before setup.
+
+1. In PowerShell run `wsl --list --verbose` and confirm Ubuntu uses version 2. See [Microsoft's WSL guide](https://learn.microsoft.com/windows/wsl/install) for setup. For Windows capture, install [Wireshark](https://www.wireshark.org/download.html) with Npcap in its default location. Check access with `& "C:\Program Files\Wireshark\dumpcap.exe" -D`.
+2. Extract the pilot ZIP. Read **START-HERE.txt**. In Ubuntu, open the extracted folder containing `start.sh`. Replace YOURNAME with the Windows profile folder and adjust for any extra extraction directory.
+
+```bash
+cd "/mnt/c/Users/YOURNAME/Downloads/NetworkStudio-WSL"
+bash start.sh windows
+```
+
+3. Paste the entire printed local URL into Edge within three minutes. Keep the terminal open and the URL private. Create a local administrator before projecting the screen. Accounts and saved results stay in the Ubuntu profile.
+4. Test **Capture → Refresh interfaces → Npcap Loopback → Ping only → Start capture**. Run `ping 127.0.0.1` in **Tools → CLI**. Stop and filter with `proto=icmp`. Look for three request/reply pairs. Confirm the CLI and Dashboard still open after Stop.
+5. Use **Exit app** before switching modes. If Windows capture fails, record an approved trace with Wireshark, save it as classic PCAP and use **Import PCAP** in offline mode.
+
+| Ubuntu command | Where packets come from |
+|---|---|
+| `bash start.sh windows` | Windows adapters through dumpcap.exe. Each segment is capped at five minutes or 5,000 frames. |
+| `bash start.sh lab` | Ubuntu interfaces. Check Linux `dumpcap -D`, select `lo`, authorized interface traffic and 1,536 bytes per frame. Compare `test http` and `test https`. |
+| `bash start.sh offline` | Skips the capture preflight so you can use sample traces, training, reports and local accounts. |
+
+Use only interfaces you have permission to monitor. Keep real traces, account files and local URLs out of public issues. [Pilot release and checksums](https://github.com/senithkuruvitage/network-studio/releases/tag/v1.4.0-wsl.1) · [Windows signing guide](release/README.md#windows-release-owner)
+
+## Offline Classroom
+
+Extract the Classroom ZIP and open **Network-Studio-Classroom.html** in Edge, Chrome or Firefox. Progress lasts until reload. Print a practice record before closing the tab. [Instructor walkthrough](release/README.md) · [Classroom checksum](release/SHA256SUMS.txt)
 
 ## Teach a five-minute lesson
 
@@ -70,7 +91,7 @@ flowchart TD
   reader --> summary[Analysis and reports]
 ```
 
-The Go service listens on loopback at `127.0.0.1:47839`. Training accounts and results belong to the local OS profile. Live capture stops at 5,000 frames or 30 minutes per uninterrupted segment. The stream viewer covers up to 64 KiB per direction. Network Studio does not decrypt TLS. See [implementation notes](REFERENCE.md) for decoding, retention and export limits.
+The Go service listens on loopback at `127.0.0.1:47839`. Training accounts and results belong to the local OS profile. Standard desktop capture stops at 5,000 frames or 30 minutes per uninterrupted segment. The stream viewer covers up to 64 KiB per direction. Network Studio does not decrypt TLS. See [implementation notes](REFERENCE.md) for decoding, retention and export limits.
 
 ## Develop
 
@@ -106,3 +127,4 @@ go run .
 ## Project credits
 
 Network Studio builds on the original Network Traffic Visualizer teaching project. Senith Kuruvitage contributed to the desktop interface and integration. The optional capture and inspection workflow uses Wireshark tools. See the [protocol references](REFERENCE.md#reference-material) for further study.
+
