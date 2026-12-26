@@ -1,5 +1,11 @@
 # Network Studio release notes
 
+## Classroom Edition
+
+- Added a standalone offline browser edition with eight labs, a simulated CLI and two packet traces.
+- Included a reproducible ZIP builder, checksum and browser walkthrough test.
+- Added Windows signing and installer sources for authorized release owners. No signed executable is included.
+
 ## 1.3.0 Preview · Research and education
 
 - Beginner mode adds TCP flags, plain-language explanations and suggested next steps to packet inspection.

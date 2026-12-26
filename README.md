@@ -1,11 +1,41 @@
-<p align="center"><img src="web/mark.png" width="88" alt="Network Studio logo"></p>
+<p align="center"><img src="web/mark.png" width="82" alt="Network Studio logo"></p>
 <h1 align="center">Network Studio</h1>
-<p align="center"><strong>Inspect a packet. Trace a conversation. Teach the protocol.</strong><br>1.3.0 Preview · Windows and Linux x64 · Go 1.25 · JavaScript</p>
-<p align="center"><a href="INSTALL.md">Install</a> · <a href="PRESENTATION.md">Five-minute demo</a> · <a href="TRAINING.md">Instructor guide</a> · <a href="VALIDATION.md">Testing</a> · <a href="SECURITY.md">Privacy</a></p>
+<p align="center">Learn network protocols through packet traces, guided labs and a simulated branch office.</p>
+<p align="center"><a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip"><strong>Download Classroom ZIP</strong></a> · <a href="release/README.md">Instructor walkthrough</a> · <a href="INSTALL.md">Desktop setup</a> · <a href="SECURITY.md">Privacy</a></p>
 
-Network Studio gives instructors and network engineers a local workspace for packet analysis and hands-on classes. Follow an HTTP request through a sample trace, compare it with TLS, then let learners test a virtual network. The included exercises work offline.
+## Start here
 
-## First investigation · What can a packet capture reveal?
+**For a class or a quick demo**, [download the offline Classroom ZIP](https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip) (about 215 KB). On Windows choose **Extract All**, then open **Network-Studio-Classroom.html** in Edge, Chrome or Firefox. On Linux extract the ZIP and open the same file. No installer, terminal, account or packet driver is required.
+
+If the download opens a GitHub page, choose **Download raw file** on the [ZIP file page](release/Network-Studio-Classroom.zip). The green **Code** menu downloads the whole developer project. [SHA-256 checksum](release/SHA256SUMS.txt)
+
+![Classroom overview showing eight labs, the virtual network and sample packet controls](release/classroom.png)
+
+| | Classroom | Desktop 1.3.0 Preview |
+|---|---|---|
+| Best for | First lessons and presentations | Local analysis and instructor-led practice |
+| Data | Included synthetic traces and simulated CLI | Examples, imported PCAPs and authorized live capture |
+| Progress | This tab until reload, printable practice record | Local users, assignments and saved results |
+| Requirements | Modern browser, optional internet for reading links | Windows or Linux x64, browser and local Go service. Live capture also needs dumpcap. |
+
+**Windows users** — The earlier desktop preview is unsigned. If Smart App Control blocks it, leave protection enabled and use Classroom for the lesson. The [Windows release kit](release/README.md#windows-release-owner) contains build and verification scripts. A trusted publisher certificate and Windows acceptance testing are still required before distribution.
+
+## Teach a five-minute lesson
+
+1. Open **Sample packets → HTTP & TLS**. Select HTTP and compare the request for `/welcome` with the response. Switch to TLS and ask which fields are still readable.
+2. Choose **Protocol demo → DHCP**. Follow frames 15–18 through Discover, Offer, Request and ACK.
+3. Return to **Training Studio → Virtual network**. Place the PC, switch, router and server in order. Connect the three cables and try the simulated commands below. Ask the learner why the second ping succeeds.
+
+```text
+ping 198.51.100.9
+show ip
+gateway 192.0.2.1
+ping 198.51.100.9
+```
+
+The eight labs cover networking basics, DNS, HTTP, HTTPS, SSH, OSPF, EIGRP and BGP. Complete both checks in each lab and use **My progress** to print a practice record before closing the tab. The exercises are self-assessed.
+
+## Desktop investigation
 
 1. [Launch the app](INSTALL.md) and create a local administrator. Use a fictional account for projection.
 2. Select **Import PCAP** and choose [Web-Lab.pcap](tests/Web-Lab.pcap). Save any current trace before replacing it.
@@ -14,7 +44,7 @@ Network Studio gives instructors and network engineers a local workspace for pac
 
 The sample omits TCP connection setup. For the three-way handshake use **Analysis → Protocol demo**, frames 4–6. Port matches are clues, not proof of an application.
 
-## Choose a workspace
+## Desktop tools
 
 | Goal | Open | What to try |
 |---|---|---|
@@ -43,6 +73,12 @@ flowchart TD
 The Go service listens on loopback at `127.0.0.1:47839`. Training accounts and results belong to the local OS profile. Live capture stops at 5,000 frames or 30 minutes per uninterrupted segment. The stream viewer covers up to 64 KiB per direction. Network Studio does not decrypt TLS. See [implementation notes](REFERENCE.md) for decoding, retention and export limits.
 
 ## Develop
+
+### Classroom
+
+Run `python3 release/build-classroom.py` from the project root to regenerate the standalone HTML, ZIP and checksum. Run `python3 release/check.py` with Python Playwright and Chromium installed to exercise all eight labs offline. See the [release guide](release/README.md) for details.
+
+### Desktop
 
 With Go 1.25 or later and Node.js installed, run these commands from the repository root.
 

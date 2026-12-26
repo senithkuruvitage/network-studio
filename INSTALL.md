@@ -1,5 +1,7 @@
 # Install Network Studio 1.3.0 Preview
 
+For offline lessons, [download Classroom](https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip), extract it and open Network-Studio-Classroom.html. The instructions below apply to the desktop preview.
+
 Choose the package for your computer. GitHub’s source ZIP contains development files. To build from source, follow [Develop](README.md#develop). Keep the example PCAP beside your training materials.
 
 ## Windows x64
