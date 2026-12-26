@@ -107,9 +107,49 @@ bash start.sh windows</code></pre>
   <li><strong>Reports</strong> includes executive and technical layouts. Review the exported PDF before sharing, even with Private PDF enabled.</li>
 </ul>
 
+<h2>Technology Stack</h2>
+<table>
+  <thead><tr><th align="left">Technology</th><th align="left">Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Go</td><td>Backend services and application logic</td></tr>
+    <tr><td>JavaScript</td><td>Interactive interfaces and packet visualization</td></tr>
+    <tr><td>HTML5 &amp; CSS3</td><td>User interface and responsive layouts</td></tr>
+    <tr><td>Wireshark &amp; dumpcap</td><td>Live packet capture workflows</td></tr>
+    <tr><td>Npcap</td><td>Windows adapter capture support</td></tr>
+    <tr><td>Python</td><td>Offline Classroom build and validation tools</td></tr>
+    <tr><td>Node.js</td><td>Automated application tests</td></tr>
+    <tr><td>Playwright &amp; Chromium</td><td>Browser-based functional testing</td></tr>
+    <tr><td>Linux &amp; WSL 2</td><td>Desktop runtime and Windows pilot integration</td></tr>
+  </tbody>
+</table>
+
 <h2>Data and privacy</h2>
 <p>The Go service listens on <code>127.0.0.1:47839</code>. The browser reads built-in examples, imported files or frames supplied by the local service through dumpcap. Standard desktop capture stops after 5,000 frames or 30 minutes per uninterrupted segment. The Windows pilot has a shorter five-minute limit.</p>
 <p>Capture only authorized traffic. Keep real traces, account files and launch URLs out of public issues. <a href="SECURITY.md">Privacy guidance</a> · <a href="REFERENCE.md">Technical reference</a></p>
+
+<h2>Live Capture &amp; Performance Testing</h2>
+<p>Earlier Linux capture-tool validation used dumpcap, TShark and capinfos to inspect authorized test traffic.</p>
+<table>
+  <thead><tr><th align="left">Test</th><th align="left">Observed result</th></tr></thead>
+  <tbody>
+    <tr><td>Network interface detection</td><td>Successful</td></tr>
+    <tr><td>ICMP loopback capture</td><td>10 requests and 10 replies</td></tr>
+    <tr><td>Multi-interface capture</td><td>Loopback and wireless interfaces</td></tr>
+    <tr><td>Multi-protocol traffic</td><td>DNS, HTTP and HTTPS test traffic</td></tr>
+    <tr><td>Multi-interface capture packet count</td><td>1,090 packets</td></tr>
+    <tr><td>Capture duration</td><td>Approximately 56 seconds</td></tr>
+    <tr><td>Capture file size</td><td>Approximately 573 kB</td></tr>
+  </tbody>
+</table>
+<h3>Test Environment</h3>
+<ul>
+  <li>Ubuntu Linux</li>
+  <li>Intel Core i5-13420H</li>
+  <li>8 GB RAM</li>
+  <li>Intel UHD Graphics</li>
+  <li>Wireshark, dumpcap and TShark 4.6.4</li>
+</ul>
+<p>These earlier capture-tool results are not end-to-end benchmarks of the current release or maximum throughput measurements. Windows adapter capture and Edge integration remain subject to target-device validation.</p>
 
 <h2>Development</h2>
 <details>
@@ -133,31 +173,46 @@ python3 release/check.py</code></pre>
 <p>The builder generates the standalone HTML, ZIP and checksum. The browser check exercises all eight labs offline.</p>
 </details>
 
-<h2>Project credits</h2>
+<h2>Project Credits</h2>
 
 <p>
-  Network Studio is a complete redevelopment of the original
-  Network Traffic Visualizer project.
+  Network Studio is a comprehensive redevelopment and
+  enhancement of the original Network Traffic Visualizer
+  teaching project.
 </p>
 
 <p>
-  The application was independently designed and developed by
+  The Network Studio implementation was independently
+  designed, developed, integrated, tested and documented by
   <a href="https://github.com/senithkuruvitage">
     <strong>Senith Kuruvitage</strong>
   </a>.
 </p>
 
-<h3>Design & Development</h3>
+<h3>Design & Development Contributions</h3>
 
 <ul>
-  <li>Software Architecture</li>
+  <li>Software Architecture & System Design</li>
   <li>UI/UX Design</li>
   <li>Frontend Development</li>
   <li>Backend Development</li>
-  <li>Wireshark Integration</li>
-  <li>Network Packet Analysis</li>
-  <li>Interactive Traffic Visualization</li>
-  <li>Network Training Studio</li>
-  <li>Cross-Platform Desktop Development</li>
-  <li>Testing & Documentation</li>
+  <li>Wireshark, dumpcap & Npcap Integration</li>
+  <li>Live Network Packet Capture & Interface Management</li>
+  <li>Network Packet Analysis & Protocol Inspection</li>
+  <li>Interactive Traffic Visualization & Network Mapping</li>
+  <li>PCAP File Import & Analysis</li>
+  <li>Integrated CLI & Virtual Network Simulation</li>
+  <li>Network Training Studio & Offline Classroom</li>
+  <li>User Management, Security & Privacy</li>
+  <li>PDF Report Generation & Privacy-Focused Export</li>
+  <li>Cross-Platform Development (Linux & Windows WSL)</li>
+  <li>Software Testing, Release Packaging & Documentation</li>
 </ul>
+
+<p>
+  The original teaching project provided the foundation
+  for this redevelopment. Network Studio represents an
+  expanded implementation with redesigned interfaces,
+  integrated capture workflows, interactive analysis,
+  training tools and reporting capabilities.
+</p>
