@@ -134,5 +134,30 @@ python3 release/check.py</code></pre>
 </details>
 
 <h2>Project credits</h2>
-<p>Network Studio builds on the original Network Traffic Visualizer teaching project. <a href="https://github.com/senithkuruvitage">Senith Kuruvitage</a> contributed to the desktop interface and integration. The optional capture workflow uses Wireshark tools.</p>
-<p align="center"><a href=".github/workflows/ci.yml">Desktop checks</a> &nbsp; · &nbsp; <a href="CHANGELOG.md">Changelog</a> &nbsp; · &nbsp; <a href="REFERENCE.md#reference-material">Protocol references</a></p>
+
+<p>
+  Network Studio is a complete redevelopment of the original
+  Network Traffic Visualizer project.
+</p>
+
+<p>
+  The application was independently designed and developed by
+  <a href="https://github.com/senithkuruvitage">
+    <strong>Senith Kuruvitage</strong>
+  </a>.
+</p>
+
+<h3>Design & Development</h3>
+
+<ul>
+  <li>Software Architecture</li>
+  <li>UI/UX Design</li>
+  <li>Frontend Development</li>
+  <li>Backend Development</li>
+  <li>Wireshark Integration</li>
+  <li>Network Packet Analysis</li>
+  <li>Interactive Traffic Visualization</li>
+  <li>Network Training Studio</li>
+  <li>Cross-Platform Desktop Development</li>
+  <li>Testing & Documentation</li>
+</ul>
