@@ -176,71 +176,26 @@ python3 release/check.py</code></pre>
 <h2>Project Credits</h2>
 
 <p>
-  Network Studio is a comprehensive redevelopment and
-  enhancement of the original Network Traffic Visualizer
-  teaching project.
+  Network Studio grew out of the <strong>Network Traffic Visualizer</strong>
+  teaching project. It brings packet capture, traffic analysis, interactive
+  labs, performance measurement and reporting into one workspace.
 </p>
 
-<p>
-  The Network Studio implementation was independently
-  designed, developed, integrated, tested and documented by
-  <a href="https://github.com/senithkuruvitage">
-    <strong>Senith Kuruvitage</strong>
-  </a>.
-</p>
-
-<h3>Design & Development Contributions</h3>
-
-<ul>
-  <li>Software Architecture & System Design</li>
-  <li>UI/UX Design</li>
-  <li>Frontend Development</li>
-  <li>Backend Development</li>
-  <li>Wireshark, dumpcap & Npcap Integration</li>
-  <li>Live Network Packet Capture & Interface Management</li>
-  <li>Network Packet Analysis & Protocol Inspection</li>
-  <li>Interactive Traffic Visualization & Network Mapping</li>
-  <li>PCAP File Import & Analysis</li>
-  <li>Integrated CLI & Virtual Network Simulation</li>
-  <li>Network Training Studio & Offline Classroom</li>
-  <li>User Management, Security & Privacy</li>
-  <li>PDF Report Generation & Privacy-Focused Export</li>
-  <li>Cross-Platform Development (Linux & Windows WSL)</li>
-  <li>Software Testing, Release Packaging & Documentation</li>
-</ul>
+<h3>Design &amp; Development</h3>
 
 <p>
-  The original teaching project provided the foundation
-  for this redevelopment. Network Studio represents an
-  expanded implementation with redesigned interfaces,
-  integrated capture workflows, interactive analysis,
-  training tools and reporting capabilities.
-</p>
-
-<h2>Project Credits</h2>
-
-<p>
-  Network Studio is a comprehensive redevelopment of the original
-  Network Traffic Visualizer teaching project, expanding its capabilities
-  into network traffic analysis, interactive visualization, practical
-  networking education, performance evaluation and reporting.
-</p>
-
-<h3>Design & Development</h3>
-
-<p>
-  <a href="https://github.com/senithkuruvitage">
-    <strong>Senith Kuruvitage</strong>
-  </a>
+  <a href="https://github.com/senithkuruvitage"><strong>Senith Kuruvitage</strong></a>
   <br>
   <sub>Developer &amp; UI/UX Designer — Network Studio</sub>
 </p>
 
 <p>
-  Senith Kuruvitage was responsible for the end-to-end design,
-  development and technical integration of Network Studio,
-  covering the following engineering areas.
+  Senith designed and developed Network Studio end to end, including the
+  interface, frontend, backend, live packet capture and Wireshark integration.
 </p>
+
+<details>
+  <summary><strong>View all 16 design and development responsibilities</strong></summary>
 
 <table width="100%">
   <thead>
@@ -368,12 +323,7 @@ python3 release/check.py</code></pre>
   </tbody>
 </table>
 
-<h3>Project Origin</h3>
-
-<p>
-  Network Studio builds upon the original educational concept
-  of the Network Traffic Visualizer project.
-</p>
+</details>
 
 <h3>Third-Party Technologies</h3>
 
