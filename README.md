@@ -216,3 +216,198 @@ python3 release/check.py</code></pre>
   integrated capture workflows, interactive analysis,
   training tools and reporting capabilities.
 </p>
+
+<h2>Project Credits</h2>
+
+<p>
+  Network Studio is a comprehensive redevelopment of the original
+  Network Traffic Visualizer teaching project, expanding its capabilities
+  into network traffic analysis, interactive visualization, practical
+  networking education, performance evaluation and reporting.
+</p>
+
+<h3>Design & Development</h3>
+
+<p>
+  <a href="https://github.com/senithkuruvitage">
+    <strong>Senith Kuruvitage</strong>
+  </a>
+  <br>
+  <sub>Developer &amp; UI/UX Designer — Network Studio</sub>
+</p>
+
+<p>
+  Senith Kuruvitage was responsible for the end-to-end design,
+  development and technical integration of Network Studio,
+  covering the following engineering areas.
+</p>
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th align="left">Engineering Area</th>
+      <th align="left">Responsibilities</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td><strong>Software Architecture</strong></td>
+      <td>
+        Application architecture, modular code organization,
+        local API design and system integration.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>UI/UX Design</strong></td>
+      <td>
+        User experience design, dashboard layouts, responsive
+        interfaces, visual identity and interaction design.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Frontend Development</strong></td>
+      <td>
+        Interactive interfaces, reusable UI components,
+        charts, animations and application navigation.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Backend Development</strong></td>
+      <td>
+        Go-based application services, local HTTP APIs,
+        data processing and session management.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Live Packet Capture</strong></td>
+      <td>
+        Network interface selection, real-time capture integration,
+        capture lifecycle management, packet filtering and
+        capture session handling.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Wireshark Integration</strong></td>
+      <td>
+        Wireshark and dumpcap integration, PCAP import and export,
+        capture snapshots and external packet inspection workflows.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Protocol Analysis</strong></td>
+      <td>
+        Packet parsing, protocol identification, header decoding,
+        TCP stream inspection and payload visualization.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Network Visualization</strong></td>
+      <td>
+        Interactive traffic maps, animated packet flows,
+        endpoint relationships and protocol distribution charts.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Network Analytics</strong></td>
+      <td>
+        Bandwidth monitoring, latency estimates, network health
+        indicators, troubleshooting findings and session comparison.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>CLI Development</strong></td>
+      <td>
+        Integrated command-line interface, packet queries,
+        command history and local connectivity tests.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Training &amp; Simulation</strong></td>
+      <td>
+        Interactive networking lessons, virtual network simulations,
+        practical exercises, assessments and learner progress tracking.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Administration &amp; Security</strong></td>
+      <td>
+        Local authentication, role-based permissions,
+        user management, login history, activity logs and
+        capture permission controls.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Reporting &amp; Privacy</strong></td>
+      <td>
+        Customizable reports, PDF generation, data exports,
+        presentation privacy controls and report redaction.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Research &amp; Performance</strong></td>
+      <td>
+        Packet processing benchmarks, rendering latency estimates,
+        resource monitoring and performance measurement exports.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Cross-Platform Development</strong></td>
+      <td>
+        Windows and Linux builds, application packaging,
+        installation workflows and experimental WSL integration.
+      </td>
+    </tr>
+
+    <tr>
+      <td><strong>Testing &amp; Documentation</strong></td>
+      <td>
+        Automated testing, functional validation, debugging,
+        installation guides and technical documentation.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Project Origin</h3>
+
+<p>
+  Network Studio builds upon the original educational concept
+  of the Network Traffic Visualizer project.
+</p>
+
+<h3>Third-Party Technologies</h3>
+
+<p>
+  Network Studio integrates Wireshark, dumpcap and Npcap
+  for supported packet capture and inspection workflows.
+  These technologies remain the work of their respective
+  developers and contributors.
+</p>
+
+<hr>
+
+<p align="center">
+  <strong>Network Studio</strong>
+  <br>
+  Network Analysis, Visualization &amp; Training Platform
+  <br><br>
+  Designed and developed by
+  <a href="https://github.com/senithkuruvitage">
+    <strong>Senith Kuruvitage</strong>
+  </a>
+</p>
