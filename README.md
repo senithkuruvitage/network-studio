@@ -258,7 +258,6 @@ python3 release/check.py</code></pre>
         local API design and system integration.
       </td>
     </tr>
-
     <tr>
       <td><strong>UI/UX Design</strong></td>
       <td>
@@ -266,7 +265,6 @@ python3 release/check.py</code></pre>
         interfaces, visual identity and interaction design.
       </td>
     </tr>
-
     <tr>
       <td><strong>Frontend Development</strong></td>
       <td>
@@ -274,7 +272,6 @@ python3 release/check.py</code></pre>
         charts, animations and application navigation.
       </td>
     </tr>
-
     <tr>
       <td><strong>Backend Development</strong></td>
       <td>
@@ -282,7 +279,6 @@ python3 release/check.py</code></pre>
         data processing and session management.
       </td>
     </tr>
-
     <tr>
       <td><strong>Live Packet Capture</strong></td>
       <td>
@@ -291,7 +287,6 @@ python3 release/check.py</code></pre>
         capture session handling.
       </td>
     </tr>
-
     <tr>
       <td><strong>Wireshark Integration</strong></td>
       <td>
@@ -299,7 +294,6 @@ python3 release/check.py</code></pre>
         capture snapshots and external packet inspection workflows.
       </td>
     </tr>
-
     <tr>
       <td><strong>Protocol Analysis</strong></td>
       <td>
@@ -307,7 +301,6 @@ python3 release/check.py</code></pre>
         TCP stream inspection and payload visualization.
       </td>
     </tr>
-
     <tr>
       <td><strong>Network Visualization</strong></td>
       <td>
@@ -315,7 +308,6 @@ python3 release/check.py</code></pre>
         endpoint relationships and protocol distribution charts.
       </td>
     </tr>
-
     <tr>
       <td><strong>Network Analytics</strong></td>
       <td>
@@ -323,7 +315,6 @@ python3 release/check.py</code></pre>
         indicators, troubleshooting findings and session comparison.
       </td>
     </tr>
-
     <tr>
       <td><strong>CLI Development</strong></td>
       <td>
@@ -331,7 +322,6 @@ python3 release/check.py</code></pre>
         command history and local connectivity tests.
       </td>
     </tr>
-
     <tr>
       <td><strong>Training &amp; Simulation</strong></td>
       <td>
@@ -339,7 +329,6 @@ python3 release/check.py</code></pre>
         practical exercises, assessments and learner progress tracking.
       </td>
     </tr>
-
     <tr>
       <td><strong>Administration &amp; Security</strong></td>
       <td>
@@ -348,7 +337,6 @@ python3 release/check.py</code></pre>
         capture permission controls.
       </td>
     </tr>
-
     <tr>
       <td><strong>Reporting &amp; Privacy</strong></td>
       <td>
@@ -356,7 +344,6 @@ python3 release/check.py</code></pre>
         presentation privacy controls and report redaction.
       </td>
     </tr>
-
     <tr>
       <td><strong>Research &amp; Performance</strong></td>
       <td>
@@ -364,7 +351,6 @@ python3 release/check.py</code></pre>
         resource monitoring and performance measurement exports.
       </td>
     </tr>
-
     <tr>
       <td><strong>Cross-Platform Development</strong></td>
       <td>
@@ -372,7 +358,6 @@ python3 release/check.py</code></pre>
         installation workflows and experimental WSL integration.
       </td>
     </tr>
-
     <tr>
       <td><strong>Testing &amp; Documentation</strong></td>
       <td>
