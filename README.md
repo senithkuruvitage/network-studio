@@ -3,12 +3,13 @@
 </p>
 <h1 align="center">Network Studio</h1>
 <p align="center"><strong>Packet analysis and hands-on network training</strong></p>
-<p align="center">Follow a request from the traffic chart to the bytes on the wire.<br>Use the same trace to teach a lesson or prepare a report.</p>
+<p align="center">Trace a DNS query from the dashboard to its raw bytes.<br>Use the same capture to teach a lesson or prepare a report.</p>
 <p align="center">
   <a href="https://github.com/senithkuruvitage/network-studio/releases/download/v1.4.0-wsl.1/Network-Studio-Win11-WSL-Pilot.zip"><strong>Windows 11 · WSL pilot ↓</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/senithkuruvitage/network-studio/raw/refs/heads/main/release/Network-Studio-Classroom.zip"><strong>Offline Classroom ↓</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/senithkuruvitage/network-studio/releases/tag/v1.4.0-wsl.1">Release notes</a> &nbsp; · &nbsp;
-  <a href="INSTALL.md">Desktop setup</a>
+  <a href="INSTALL.md">Desktop setup</a> &nbsp; · &nbsp;
+  <a href="#system-architecture">System architecture</a>
 </p>
 
 <h2>Inside Network Studio</h2>
@@ -100,14 +101,39 @@ bash start.sh windows</code></pre>
 
 <h2>Workspace tools</h2>
 <ul>
-  <li><strong>Dashboard and Traffic Map</strong> show traffic volume, protocol shares and observed paths. Paths represent communication between addresses, not physical cabling.</li>
+  <li><strong>Dashboard and Traffic Map</strong> show traffic volume, protocol shares and observed paths. Each path represents traffic observed between two addresses.</li>
   <li><strong>Packets</strong> lets you compare frames, expand protocol headers and follow up to 64 KiB per TCP direction. Check for gaps before interpreting a stream.</li>
   <li><strong>Analysis</strong> connects DNS timing and TCP handshake estimates to individual packets. <strong>Research</strong> replays 1,000 samples for CSV export. See <a href="VALIDATION.md">measurement limits</a>.</li>
   <li><strong>Training Studio</strong> lets instructors assign labs and review results on the same machine.</li>
   <li><strong>Reports</strong> includes executive and technical layouts. Review the exported PDF before sharing, even with Private PDF enabled.</li>
 </ul>
 
-<h2>Technology Stack</h2>
+## System architecture
+
+The full workspace runs on one computer. A local Go service manages access and capture sessions. The browser decodes packets and uses the same frames for inspection, visualization and reports.
+
+```mermaid
+flowchart TD
+    NIC["Authorized interface"] --> CAP["Wireshark dumpcap"]
+    CAP -->|PCAP stream| API["Local Go service"]
+    API <-->|Read and save| STORE[("Local accounts, results and recordings")]
+    API -->|Local HTTP API| UI["Browser workspace"]
+    FILE["Imported PCAP or sample"] --> UI
+    UI --> DEC["JavaScript packet decoder"]
+    DEC --> INS["Packet inspector"]
+    DEC --> MAP["Dashboard and traffic map"]
+    DEC --> REP["Analysis and reports"]
+```
+
+| Runtime | How it works |
+| --- | --- |
+| **Desktop** | The Go service serves the interface and `/api` at `127.0.0.1:47839`. It checks the signed-in user's permissions before starting a capture. |
+| **Windows 11 pilot** | Edge connects to the service in Ubuntu on WSL 2. Windows mode uses Windows dumpcap and Npcap. Lab mode uses Linux interfaces for local exercises. |
+| **Offline Classroom** | One HTML file contains the lessons, sample packets and simulated CLI. The browser runs them without the Go service or a capture driver. |
+
+**Follow a frame through the code** · [Capture](tools.go) → [Local API](main.go) → [Browser workspace](web/app.js) → [Packet inspector](web/inspector.js)
+
+<h2>Technology stack</h2>
 <table>
   <thead><tr><th align="left">Technology</th><th align="left">Purpose</th></tr></thead>
   <tbody>
@@ -124,10 +150,11 @@ bash start.sh windows</code></pre>
 </table>
 
 <h2>Data and privacy</h2>
-<p>The Go service listens on <code>127.0.0.1:47839</code>. The browser reads built-in examples, imported files or frames supplied by the local service through dumpcap. Standard desktop capture stops after 5,000 frames or 30 minutes per uninterrupted segment. The Windows pilot has a shorter five-minute limit.</p>
+<p>Saved captures are unencrypted. Private PDF settings apply only to the generated report. They do not redact PCAP files, packet CSV exports or Wireshark snapshots.</p>
+<p>Standard desktop capture stops after 5,000 frames or 30 minutes per uninterrupted segment. The Windows pilot has a shorter five-minute limit.</p>
 <p>Capture only authorized traffic. Keep real traces, account files and launch URLs out of public issues. <a href="SECURITY.md">Privacy guidance</a> · <a href="REFERENCE.md">Technical reference</a></p>
 
-<h2>Live Capture &amp; Performance Testing</h2>
+<h2>Linux capture validation</h2>
 <p>Earlier Linux capture-tool validation used dumpcap, TShark and capinfos to inspect authorized test traffic.</p>
 <table>
   <thead><tr><th align="left">Test</th><th align="left">Observed result</th></tr></thead>
@@ -141,7 +168,7 @@ bash start.sh windows</code></pre>
     <tr><td>Capture file size</td><td>Approximately 573 kB</td></tr>
   </tbody>
 </table>
-<h3>Test Environment</h3>
+<h3>Test environment</h3>
 <ul>
   <li>Ubuntu Linux</li>
   <li>Intel Core i5-13420H</li>
@@ -173,7 +200,7 @@ python3 release/check.py</code></pre>
 <p>The builder generates the standalone HTML, ZIP and checksum. The browser check exercises all eight labs offline.</p>
 </details>
 
-<h2>Project Credits</h2>
+<h2>Project credits</h2>
 
 <p>
   Network Studio grew out of the <strong>Network Traffic Visualizer</strong>
@@ -181,7 +208,7 @@ python3 release/check.py</code></pre>
   labs, performance measurement and reporting into one workspace.
 </p>
 
-<h3>Design &amp; Development</h3>
+<h3>Design &amp; development</h3>
 
 <p>
   <a href="https://github.com/senithkuruvitage"><strong>Senith Kuruvitage</strong></a>
@@ -325,7 +352,7 @@ python3 release/check.py</code></pre>
 
 </details>
 
-<h3>Third-Party Technologies</h3>
+<h3>Third-party technologies</h3>
 
 <p>
   Network Studio integrates Wireshark, dumpcap and Npcap
